@@ -52,7 +52,63 @@ const skills = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+  name: "",
+  email: "",
+  subject: "",
+  message: ""
+});
 
+const [formStatus, setFormStatus] = useState("idle");
+
+const handleInputChange = (e) => {
+  const { name, value } = e.target;
+
+  setFormData((prev) => ({
+    ...prev,
+    [name]: value
+  }));
+};
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setFormStatus("sending");
+
+  const data = {
+    access_key: "46d8fb08-3796-4dc9-ab39-4fa09463f298",
+    ...formData,
+    from_name: "Pugazhl Venthan Portfolio"
+  };
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      setFormStatus("success");
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: ""
+      });
+    } else {
+      setFormStatus("error");
+    }
+  } catch {
+    setFormStatus("error");
+  }
+};
   const navItems = [
     "Home", "About", "Skills", "Projects",
     "Achievements", "Education", "Experience", "Contact"
@@ -124,14 +180,13 @@ function App() {
                 Contact Me <Mail size={17} />
               </a>
 
-            <a
-              href="/Pugazhl-Venthan-Resume.pdf"
+            
+              
+              <a href="#/Pugazhl-Venthan-Resume.pdf"
               download="Pugazhl-Venthan-Resume.pdf"
-              className="btn btn-primary"
-                >
-              <Download size={18} />
-              Download Resume
-            </a>
+              className="btn btn-download">
+                Download Resume <Download size={18} />
+              </a>
 
             </div>
 
@@ -405,46 +460,67 @@ function App() {
       </div>
     </div>
 
-    <form
-      className="contact-form"
-      action="https://formsubmit.co/pugazhventhan23@gmail.com"
-      method="POST"
-    >
-      <input type="hidden" name="_subject" value="New Portfolio Contact!" />
-      <input type="hidden" name="_captcha" value="true" />
+    <form className="contact-form" onSubmit={handleSubmit}>
 
-      <input
-        type="text"
-        name="name"
-        placeholder="Your Name"
-        required
-      />
+  <input
+    type="text"
+    name="name"
+    placeholder="Your Name"
+    value={formData.name}
+    onChange={handleInputChange}
+    required
+  />
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Your Email"
-        required
-      />
+  <input
+    type="email"
+    name="email"
+    placeholder="Your Email"
+    value={formData.email}
+    onChange={handleInputChange}
+    required
+  />
 
-      <input
-        type="text"
-        name="subject"
-        placeholder="Subject"
-        required
-      />
+  <input
+    type="text"
+    name="subject"
+    placeholder="Subject"
+    value={formData.subject}
+    onChange={handleInputChange}
+    required
+  />
 
-      <textarea
-        name="message"
-        placeholder="Your Message"
-        rows="6"
-        required
-      />
+  <textarea
+    name="message"
+    placeholder="Your Message"
+    rows="6"
+    value={formData.message}
+    onChange={handleInputChange}
+    required
+  />
 
-      <button type="submit">
-        Send Message <ArrowUpRight size={18} />
-      </button>
-    </form>
+  <button type="submit" disabled={formStatus === "sending"}>
+    {formStatus === "sending"
+      ? "Sending..."
+      : formStatus === "success"
+      ? "Message Sent!"
+      : "Send Message"}
+
+    {formStatus !== "sending" && <ArrowUpRight size={18} />}
+  </button>
+
+  {formStatus === "success" && (
+    <p className="form-success">
+      Thank you! Your message has been sent successfully.
+    </p>
+  )}
+
+  {formStatus === "error" && (
+    <p className="form-error">
+      Sorry! Message could not be sent. Please try again.
+    </p>
+  )}
+
+</form>
   </div>
 </section>
 
