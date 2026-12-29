@@ -45,7 +45,7 @@ const skills = [
   { name: "Python", level: "Intermediate", icon: Code2 },
   { name: "SQL", level: "Intermediate", icon: Database },
   { name: "Artificial Intelligence", level: "Learning", icon: BrainCircuit },
-  { name: "Machine Learning", level: "Learning", icon: Sparkles },
+  { name: "Data Science", level: "Learning", icon: Sparkles },
   { name: "Web Development", level: "Developing", icon: Globe },
   { name: "Problem Solving", level: "Developing", icon: FolderCode }
 ];
