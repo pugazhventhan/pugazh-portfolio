@@ -1101,3 +1101,16 @@ h1 span, .section-heading h2 span { background: linear-gradient(90deg,#38bdf8,#8
 @keyframes blinkDot { 0%,100% { opacity: 1;} 50% { opacity: .35;} }
 .eyebrow { letter-spacing: .22em; text-shadow: 0 0 14px rgba(56,189,248,.55); }
 @media (prefers-reduced-motion: reduce) { .portfolio::before, h1 span, .profile-frame, .floating-card, .primary-button { animation: none; } }
+
+/* Circular profile + mobile card fixes */
+.profile-frame { width: 330px; height: 330px; border-radius: 50%; padding: 10px; display: flex; align-items: center; justify-content: center; }
+.profile-image { width: 100%; height: 100%; margin: 0; border-radius: 50%; }
+.profile-caption { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); white-space: nowrap; background: #0b1526; border: 1px solid rgba(56,189,248,.5); padding: 8px 16px; border-radius: 99px; font-size: 13px; z-index: 3; }
+@media (max-width: 768px) {
+  .profile-frame { width: 270px; height: 270px; margin: 10px auto 34px; }
+  .about-content, .achievement-content { display: flex; flex-direction: column; gap: 18px; }
+  .about-card, .achievement-card, .experience-card, .timeline-card { width: 100%; height: auto; min-height: 0; border-radius: 14px; padding: 22px 20px; text-align: left; }
+  .about-card p, .achievement-card p, .experience-card p { line-height: 1.65; font-size: 15px; }
+  .section { padding: 64px 0; }
+  .project-image { height: 300px; }
+}
