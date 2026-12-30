@@ -4,7 +4,7 @@
   --muted: #929bad;
   --card: #101722;
   --border: #202b3b;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .section {
@@ -1025,7 +1025,7 @@
 }
 
 .btn-download:hover {
-  background-color: #dc2626;
+  background-color: #0052cc;
   transform: translateY(-3px);
 }
 .contact-form button:disabled {

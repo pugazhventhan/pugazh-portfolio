@@ -9,6 +9,7 @@ import {
   UserRound, MapPin
 } from "lucide-react";
 
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import "./App.css";
 
 
@@ -36,6 +37,30 @@ const projects = [
     tags: ["HTML", "CSS", "JavaScript"],
     github: "https://github.com/pugazhventhan/hotel-room-booking-system",
     status: "Completed"
+  },
+  {
+    number: "03",
+    title: "Loom Fault Classifier from Vibration Data",
+    category: "Machine Learning / Torodo Internship",
+    image: "/projects/loom-fault.png",
+    description:
+      "Classified loom faults (normal, bearing wear, belt slip, misalignment) from vibration recordings using RMS, peak and peak/RMS features with a Random Forest model, reaching 75.6% test accuracy. Approved with Grade A.",
+    tags: ["Python", "Machine Learning", "Random Forest"],
+    github: "https://colab.research.google.com/drive/1cjnPcNZLTi2FvzNxiwzkYk7DsSkpjrBC",
+    linkLabel: "View Notebook",
+    status: "Completed · Grade A"
+  },
+  {
+    number: "04",
+    title: "Label Quality Audit and Clean-Up",
+    category: "Data Quality / Torodo Internship",
+    image: "/projects/label-audit.png",
+    description:
+      "Audited 1,050 inspector labels across 450 fabric patch pictures, measured 68.6% agreement, and traced a collapse in two batches to labels typed from paper slipping by one row.",
+    tags: ["Python", "Pandas", "Data Analysis"],
+    github: "https://colab.research.google.com/drive/1Exy3A4WucYYuWNHg2CgGSW6ER-LILMjg",
+    linkLabel: "View Notebook",
+    status: "Completed"
   }
 ];
 
@@ -47,6 +72,8 @@ const skills = [
   { name: "Artificial Intelligence", level: "Learning", icon: BrainCircuit },
   { name: "Data Science", level: "Learning", icon: Sparkles },
   { name: "Web Development", level: "Developing", icon: Globe },
+  { name: "Machine Learning", level: "Learning", icon: BrainCircuit },
+  { name: "Data Analysis", level: "Developing", icon: Database },
   { name: "Problem Solving", level: "Developing", icon: FolderCode }
 ];
 
@@ -182,7 +209,7 @@ const handleSubmit = async (e) => {
 
             
               
-              <a href="#/Pugazhl-Venthan-Resume.pdf"
+              <a href="/Pugazhl-Venthan-Resume.pdf"
               download="Pugazhl-Venthan-Resume.pdf"
               className="btn btn-download">
                 Download Resume <Download size={18} />
@@ -192,15 +219,20 @@ const handleSubmit = async (e) => {
 
             <div className="social-links">
               <a
-                href="https://code2.com/pugazhventhan"
+                href="https://github.com/pugazhventhan"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="code2"
+                aria-label="GitHub"
               >
-                <code2 />
+                <FaGithub />
               </a>
-              <a href="#contact" aria-label="Globe">
-                <Globe />
+              <a
+                href="https://www.linkedin.com/in/pugazhl-venthan-8950b2337"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin />
               </a>
               <span className="social-location">
                 <MapPin size={15} /> Tamil Nadu, India
@@ -341,7 +373,7 @@ const handleSubmit = async (e) => {
           target="_blank"
           rel="noreferrer"
         >
-          View GitHub <ArrowUpRight size={16} />
+          {project.linkLabel || "View GitHub"} <ArrowUpRight size={16} />
         </a>
       </div>
     </article>
@@ -360,11 +392,11 @@ const handleSubmit = async (e) => {
             <div className="achievement-card">
               <Award size={32} />
               <GraduationCap size={32} />
-              <h3>Certifications</h3>
+              <h3>Internships & Achievements</h3>
               <p>
                 Successfully completed a one-month Data Analytics Internship at Top Tech Developers, Chennai, from 03 December 2025 to 03 January 2026. Gained exposure to Data Analytics concepts and technologies, strengthened my understanding of the field, and developed a willingness to learn and adapt to new technologies.
               </p>
-              <span>More updates coming soon</span>
+              <span>Torodo Task 2 approved with Grade A · Open to internships & hackathons</span>
             </div>
           </div>
         </section>
@@ -381,7 +413,7 @@ const handleSubmit = async (e) => {
               <span className="timeline-label">UNDERGRADUATE</span>
               <h3>B.Tech – Artificial Intelligence & Data Science</h3>
               <p>Anna University Regional Campus, Tirunelveli</p>
-              <span className="timeline-date">Currently Pursuing</span>
+              <span className="timeline-date">2024 – 2028 · Currently Pursuing</span>
             </div>
           </div>
           <div className="timeline-card">
@@ -390,7 +422,7 @@ const handleSubmit = async (e) => {
               <span className="timeline-label">HIGHER SECONDARY</span>
               <h3>STANDARD XII</h3>
               <p>St Xavier's Higher Secondary School</p>
-              <span className="timeline-date">Completed with 87.5%</span>
+              <span className="timeline-date">2020 – 2024 · Completed with 87.5%</span>
             </div>
           </div>
         </section>
@@ -401,6 +433,33 @@ const handleSubmit = async (e) => {
     <p className="eyebrow">MY PROFESSIONAL JOURNEY</p>
     <h2>Work <span>Experience</span></h2>
     <p>Practical experience beyond academics.</p>
+  </div>
+
+  <div className="experience-card">
+    <Briefcase size={30} />
+    <span className="timeline-label">INTERNSHIP · REMOTE</span>
+    <h3>AI & Machine Learning Intern — Torodo</h3>
+    <p>Building hands-on AI/ML projects, including a loom fault classifier from vibration data (approved with Grade A) and a label quality audit that traced systematic labelling errors to a data-entry row slip.</p>
+    <div className="project-tags"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span></div>
+    <span>Dec 2026 – Feb 2027</span>
+  </div>
+
+  <div className="experience-card">
+    <Briefcase size={30} />
+    <span className="timeline-label">INTERNSHIP</span>
+    <h3>Data Science & Analytics Intern — Future Interns</h3>
+    <p>Working on data science and analytics tasks, applying Python and SQL to real datasets.</p>
+    <div className="project-tags"><span>Python</span><span>SQL</span><span>Data Science</span></div>
+    <span>Dec 2026 – Jan 2027</span>
+  </div>
+
+  <div className="experience-card">
+    <Briefcase size={30} />
+    <span className="timeline-label">INTERNSHIP</span>
+    <h3>Data Analytics Intern — Top Tech Developers, Chennai</h3>
+    <p>Completed a one-month Data Analytics internship, gaining exposure to data analytics concepts, data handling and reporting.</p>
+    <div className="project-tags"><span>Data Analytics</span><span>Reporting</span></div>
+    <span>Dec 2025 – Jan 2026</span>
   </div>
 
   <div className="experience-card">
@@ -457,6 +516,16 @@ const handleSubmit = async (e) => {
       <div className="contact-detail">
         <MapPin size={20} />
         <span>Tamil Nadu, India</span>
+      </div>
+
+      <div className="contact-detail">
+        <FaLinkedin size={20} />
+        <a href="https://www.linkedin.com/in/pugazhl-venthan-8950b2337" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+
+      <div className="contact-detail">
+        <FaGithub size={20} />
+        <a href="https://github.com/pugazhventhan" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </div>
 
