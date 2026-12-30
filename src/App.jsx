@@ -57,14 +57,14 @@ const projects = [
 
 
 const skills = [
-  { name: "Python", level: "Intermediate", percent: 75, icon: Code2, desc: "Data analysis, ML models and automation scripts", color: "#facc15" },
-  { name: "SQL", level: "Intermediate", percent: 70, icon: Database, desc: "Queries, joins and database design for real datasets", color: "#38bdf8" },
-  { name: "Machine Learning", level: "Learning", percent: 60, icon: BrainCircuit, desc: "Random Forest, classification and model evaluation", color: "#a78bfa" },
-  { name: "Data Science", level: "Learning", percent: 60, icon: Sparkles, desc: "Cleaning, exploring and visualising data with Pandas", color: "#34d399" },
-  { name: "Artificial Intelligence", level: "Learning", percent: 55, icon: BrainCircuit, desc: "AI concepts and building intelligent applications", color: "#f472b6" },
-  { name: "Data Analysis", level: "Developing", percent: 65, icon: Database, desc: "Finding patterns and insights hidden in data", color: "#fb923c" },
-  { name: "Web Development", level: "Developing", percent: 60, icon: Globe, desc: "React, HTML, CSS and JavaScript for the web", color: "#60a5fa" },
-  { name: "Problem Solving", level: "Developing", percent: 70, icon: FolderCode, desc: "Breaking big problems into small, clear steps", color: "#f87171" }
+  { name: "Python", level: "Intermediate", percent: 75, icon: Code2, desc: "Data analysis, ML models and automation scripts", color: "#2dd4bf" },
+  { name: "SQL", level: "Intermediate", percent: 70, icon: Database, desc: "Queries, joins and database design for real datasets", color: "#34d399" },
+  { name: "Machine Learning", level: "Learning", percent: 60, icon: BrainCircuit, desc: "Random Forest, classification and model evaluation", color: "#22d3ee" },
+  { name: "Data Science", level: "Learning", percent: 60, icon: Sparkles, desc: "Cleaning, exploring and visualising data with Pandas", color: "#4ade80" },
+  { name: "Artificial Intelligence", level: "Learning", percent: 55, icon: BrainCircuit, desc: "AI concepts and building intelligent applications", color: "#2dd4bf" },
+  { name: "Data Analysis", level: "Developing", percent: 65, icon: Database, desc: "Finding patterns and insights hidden in data", color: "#a3e635" },
+  { name: "Web Development", level: "Developing", percent: 60, icon: Globe, desc: "React, HTML, CSS and JavaScript for the web", color: "#38bdf8" },
+  { name: "Problem Solving", level: "Developing", percent: 70, icon: FolderCode, desc: "Breaking big problems into small, clear steps", color: "#34d399" }
 ];
 
 function App() {
