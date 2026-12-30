@@ -1114,3 +1114,7 @@ h1 span, .section-heading h2 span { background: linear-gradient(90deg,#38bdf8,#8
   .section { padding: 64px 0; }
   .project-image { height: 300px; }
 }
+
+.certificate-actions { margin-top: 18px; }
+.certificate-modal { max-width: 860px; text-align: center; }
+.certificate-image { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: #fff; }

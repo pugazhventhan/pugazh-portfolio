@@ -70,6 +70,7 @@ const skills = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showCertificate, setShowCertificate] = useState(false);
   const [formData, setFormData] = useState({
   name: "",
   email: "",
@@ -400,6 +401,11 @@ const handleSubmit = async (e) => {
                 Successfully completed a one-month Data Analytics Internship at Top Tech Developers, Chennai, from 03 December 2025 to 03 January 2026. Gained exposure to Data Analytics concepts and technologies, strengthened my understanding of the field, and developed a willingness to learn and adapt to new technologies.
               </p>
               <span>Torodo Task 2 approved with Grade A · Open to internships & hackathons</span>
+              <div className="certificate-actions">
+                <button className="project-open" onClick={() => setShowCertificate(true)}>
+                  View Certificate <ArrowUpRight size={16} />
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -618,6 +624,21 @@ const handleSubmit = async (e) => {
               <p>{selectedProject.details.learnings}</p>
               <a className="primary-button modal-link" href={selectedProject.github} target="_blank" rel="noreferrer">
                 {selectedProject.linkLabel || "View GitHub"} <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+        )}
+        {showCertificate && (
+          <div className="project-modal-overlay" onClick={() => setShowCertificate(false)}>
+            <div className="project-modal certificate-modal" onClick={(e) => e.stopPropagation()}>
+              <button className="modal-close" onClick={() => setShowCertificate(false)} aria-label="Close">
+                <X />
+              </button>
+              <p className="project-category">TOP TECH DEVELOPERS · CHENNAI</p>
+              <h3>Data Analytics Internship Certificate</h3>
+              <img src="/toptech-certificate.png" alt="Top Tech Developers Internship Completion Certificate" className="certificate-image" />
+              <a className="primary-button modal-link" href="/toptech-certificate.png" target="_blank" rel="noreferrer">
+                Open Full Size <ArrowUpRight size={18} />
               </a>
             </div>
           </div>
