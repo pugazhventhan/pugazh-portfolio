@@ -1,6 +1,6 @@
 
 .portfolio {
-  --blue: #2dd4bf;
+  --blue: #38bdf8;
   --muted: #929bad;
   --card: #101722;
   --border: #202b3b;
@@ -154,7 +154,7 @@
 .primary-button {
   background: var(--blue);
   color: white;
-  box-shadow: 0 5px 25px rgba(45, 212, 191,.2);
+  box-shadow: 0 5px 25px rgba(56, 189, 248,.2);
 }
 
 .primary-button:hover {
@@ -771,16 +771,21 @@
 }
 
 .project-image {
-  height: 180px;
-  background: linear-gradient(135deg, #172e50, #101722);
+  height: 340px;
+  background: linear-gradient(135deg, #0b1e3a, #101722);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   overflow: hidden;
 }
 
 .project-image img {
-  width: 100%;
+  width: auto;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .project-image > span {
@@ -1015,7 +1020,7 @@
   object-position: center;
 }
 .btn-download {
-  background-color: #0d9488;
+  background-color: #2563eb;
   color: rgb(255, 255, 255);
   border: white;
   padding: 12px 24px;
@@ -1025,7 +1030,7 @@
 }
 
 .btn-download:hover {
-  background-color: #0f766e;
+  background-color: #1d4ed8;
   transform: translateY(-3px);
 }
 .contact-form button:disabled {
@@ -1067,3 +1072,32 @@
 .skill-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--skill-color), #fff3); transition: width 1s ease; }
 .skill-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
 .skill-meta span:first-child { color: var(--skill-color); font-weight: 600; }
+
+/* Cyber theme animations */
+body { background: #050914; }
+.portfolio { position: relative; background:
+  radial-gradient(900px 500px at 85% -5%, rgba(56,189,248,.16), transparent 60%),
+  radial-gradient(800px 500px at -10% 30%, rgba(129,140,248,.14), transparent 60%),
+  #050914; }
+.portfolio::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(56,189,248,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,.05) 1px, transparent 1px);
+  background-size: 44px 44px; animation: gridMove 14s linear infinite; }
+@keyframes gridMove { from { background-position: 0 0, 0 0; } to { background-position: 0 44px, 44px 0; } }
+.portfolio > * { position: relative; z-index: 1; }
+h1 span, .section-heading h2 span { background: linear-gradient(90deg,#38bdf8,#818cf8,#22d3ee,#38bdf8); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 4s linear infinite; }
+@keyframes shine { to { background-position: 220% center; } }
+.primary-button, .project-open { box-shadow: 0 0 18px rgba(56,189,248,.45); animation: pulseGlow 2.6s ease-in-out infinite; }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 12px rgba(56,189,248,.35);} 50% { box-shadow: 0 0 26px rgba(56,189,248,.65);} }
+.profile-frame { box-shadow: 0 0 0 1px rgba(56,189,248,.5), 0 0 44px rgba(56,189,248,.28); animation: floaty 5s ease-in-out infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
+.floating-card { animation: floaty 4s ease-in-out infinite; border-color: rgba(56,189,248,.45) !important; }
+.floating-bottom { animation-delay: 1.2s; }
+.skill-card, .project-card, .about-card, .experience-card, .achievement-card, .timeline-card { backdrop-filter: blur(8px); }
+.project-card { transition: transform .35s ease, box-shadow .35s ease; }
+.project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 44px rgba(0,0,0,.5), 0 0 0 1px rgba(56,189,248,.55), 0 0 30px rgba(56,189,248,.18); }
+.project-image img { transition: transform .5s ease; }
+.project-card:hover .project-image img { transform: scale(1.04); }
+.status-dot, .caption-dot { animation: blinkDot 1.6s ease-in-out infinite; }
+@keyframes blinkDot { 0%,100% { opacity: 1;} 50% { opacity: .35;} }
+.eyebrow { letter-spacing: .22em; text-shadow: 0 0 14px rgba(56,189,248,.55); }
+@media (prefers-reduced-motion: reduce) { .portfolio::before, h1 span, .profile-frame, .floating-card, .primary-button { animation: none; } }
