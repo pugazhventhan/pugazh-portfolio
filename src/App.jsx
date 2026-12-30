@@ -57,14 +57,14 @@ const projects = [
 
 
 const skills = [
-  { name: "Python", level: "Intermediate", icon: Code2 },
-  { name: "SQL", level: "Intermediate", icon: Database },
-  { name: "Artificial Intelligence", level: "Learning", icon: BrainCircuit },
-  { name: "Data Science", level: "Learning", icon: Sparkles },
-  { name: "Web Development", level: "Developing", icon: Globe },
-  { name: "Machine Learning", level: "Learning", icon: BrainCircuit },
-  { name: "Data Analysis", level: "Developing", icon: Database },
-  { name: "Problem Solving", level: "Developing", icon: FolderCode }
+  { name: "Python", level: "Intermediate", percent: 75, icon: Code2, desc: "Data analysis, ML models and automation scripts", color: "#facc15" },
+  { name: "SQL", level: "Intermediate", percent: 70, icon: Database, desc: "Queries, joins and database design for real datasets", color: "#38bdf8" },
+  { name: "Machine Learning", level: "Learning", percent: 60, icon: BrainCircuit, desc: "Random Forest, classification and model evaluation", color: "#a78bfa" },
+  { name: "Data Science", level: "Learning", percent: 60, icon: Sparkles, desc: "Cleaning, exploring and visualising data with Pandas", color: "#34d399" },
+  { name: "Artificial Intelligence", level: "Learning", percent: 55, icon: BrainCircuit, desc: "AI concepts and building intelligent applications", color: "#f472b6" },
+  { name: "Data Analysis", level: "Developing", percent: 65, icon: Database, desc: "Finding patterns and insights hidden in data", color: "#fb923c" },
+  { name: "Web Development", level: "Developing", percent: 60, icon: Globe, desc: "React, HTML, CSS and JavaScript for the web", color: "#60a5fa" },
+  { name: "Problem Solving", level: "Developing", percent: 70, icon: FolderCode, desc: "Breaking big problems into small, clear steps", color: "#f87171" }
 ];
 
 function App() {
@@ -306,10 +306,17 @@ const handleSubmit = async (e) => {
             {skills.map((skill) => {
               const Icon = skill.icon;
               return (
-                <div className="skill-card" key={skill.name}>
-                  <div className="skill-icon"><Icon size={25} /></div>
+                <div className="skill-card" key={skill.name} style={{ "--skill-color": skill.color }}>
+                  <div className="skill-icon"><Icon size={30} /></div>
                   <h3>{skill.name}</h3>
-                  <span>{skill.level}</span>
+                  <p className="skill-desc">{skill.desc}</p>
+                  <div className="skill-bar">
+                    <div className="skill-bar-fill" style={{ width: `${skill.percent}%` }}></div>
+                  </div>
+                  <div className="skill-meta">
+                    <span>{skill.level}</span>
+                    <span>{skill.percent}%</span>
+                  </div>
                 </div>
               );
             })}
