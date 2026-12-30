@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import {
   Menu, X, Mail, ArrowUpRight,
@@ -71,6 +71,31 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [showCertificate, setShowCertificate] = useState(false);
+  const roles = ["Python Developer", "Machine Learning Learner", "Data Science Student", "AI Enthusiast"];
+  const [typed, setTyped] = useState("");
+  useEffect(() => {
+    let role = 0, i = 0, deleting = false, timer;
+    const tick = () => {
+      const word = roles[role];
+      i += deleting ? -1 : 1;
+      setTyped(word.slice(0, i));
+      let delay = deleting ? 45 : 95;
+      if (!deleting && i === word.length) { delay = 1600; deleting = true; }
+      else if (deleting && i === 0) { deleting = false; role = (role + 1) % roles.length; delay = 350; }
+      timer = setTimeout(tick, delay);
+    };
+    timer = setTimeout(tick, 400);
+    return () => clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    const els = document.querySelectorAll(".section, .skill-card, .project-card, .about-card, .experience-card, .achievement-card");
+    els.forEach((el) => el.classList.add("reveal"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("revealed"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   const [formData, setFormData] = useState({
   name: "",
   email: "",
@@ -183,7 +208,7 @@ const handleSubmit = async (e) => {
               Venthan<span className="period">.</span>
             </h1>
 
-            <h2>Aspiring AI & Data Science Professional</h2>
+            <h2 className="typing-line">I am a <span className="typed">{typed}</span><span className="cursor">|</span></h2>
 
             <p className="hero-description">
               Passionate about technology, programming and building
