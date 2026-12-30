@@ -234,6 +234,12 @@ const handleSubmit = async (e) => {
 
             </div>
 
+            <div className="hero-stats">
+              <div><strong>3</strong><span>Internships</span></div>
+              <div><strong>2</strong><span>ML Projects</span></div>
+              <div><strong>1</strong><span>Certificate</span></div>
+              <div><strong>A</strong><span>Torodo Grade</span></div>
+            </div>
             <div className="social-links">
               <a
                 href="https://github.com/pugazhventhan"
