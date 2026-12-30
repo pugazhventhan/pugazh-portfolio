@@ -18,28 +18,6 @@ import "./App.css";
 const projects = [
   {
     number: "01",
-    title: "AI Quiz Master",
-    category: "AI / Android Application",
-    image: "/projects/ai-quiz-master.png",
-    description:
-      "An AI-powered Android quiz application featuring interactive quizzes, multiple difficulty levels, performance analytics, score tracking, leaderboards and multiplayer quiz rooms.",
-    tags: ["Artificial Intelligence", "Android", "Firebase"],
-    github: "https://github.com/pugazhventhan/ai-quiz-master-android",
-    status: "In Development"
-  },
-  {
-    number: "02",
-    title: "Hotel Room Booking System",
-    category: "Web Development and DBMS",
-    image: "/projects/hotel-booking.png",
-    description:
-      "A hotel room booking website developed to simplify the room reservation process, allowing users to explore hotel information and experience a convenient booking workflow.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/pugazhventhan/hotel-room-booking-system",
-    status: "Completed"
-  },
-  {
-    number: "03",
     title: "Loom Fault Classifier from Vibration Data",
     category: "Machine Learning / Torodo Internship",
     image: "/projects/loom-fault.png",
@@ -51,7 +29,7 @@ const projects = [
     status: "Completed · Grade A"
   },
   {
-    number: "04",
+    number: "02",
     title: "Label Quality Audit and Clean-Up",
     category: "Data Quality / Torodo Internship",
     image: "/projects/label-audit.png",
