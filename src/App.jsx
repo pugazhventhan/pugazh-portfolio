@@ -26,7 +26,13 @@ const projects = [
     tags: ["Python", "Machine Learning", "Random Forest"],
     github: "https://colab.research.google.com/drive/1cjnPcNZLTi2FvzNxiwzkYk7DsSkpjrBC",
     linkLabel: "View Notebook",
-    status: "Completed · Grade A"
+    status: "Completed · Grade A",
+    details: {
+      problem: "Textile looms develop faults like bearing wear, belt slip and misalignment. Finding them early from vibration data can prevent bigger breakdowns.",
+      approach: "Cleaned inconsistent labels, dropped bad recordings, extracted RMS, peak and peak/RMS features from each WAV recording, and trained a Random Forest classifier with an 80/20 train-test split.",
+      results: "201 usable recordings, 75.6% test accuracy. Bearing wear was hardest to detect because its vibration strength looks similar to normal running - frequency features are the next improvement.",
+      learnings: "Data cleaning matters as much as the model, and accuracy alone can mislead when classes are imbalanced - the confusion matrix tells the real story."
+    }
   },
   {
     number: "02",
@@ -38,7 +44,13 @@ const projects = [
     tags: ["Python", "Pandas", "Data Analysis"],
     github: "https://colab.research.google.com/drive/1Exy3A4WucYYuWNHg2CgGSW6ER-LILMjg",
     linkLabel: "View Notebook",
-    status: "Completed"
+    status: "Completed",
+    details: {
+      problem: "A model is only as good as its labels. Three inspectors labelled fabric patch pictures, but their labels often disagreed - the training data could not be trusted yet.",
+      approach: "Built a pivot table of 1,050 labels, measured agreement overall and batch by batch, and compared each inspector with the majority label.",
+      results: "68.6% overall agreement, but batches 7 and 8 collapsed to 24% and 12%. Those labels were typed from a paper sheet and had slipped by one row; shifting them back restored about 90% agreement.",
+      learnings: "When data looks wrong, look for the pattern - batch, method, timing. The problem was the data-entry process, not the inspectors."
+    }
   }
 ];
 
@@ -57,6 +69,7 @@ const skills = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [formData, setFormData] = useState({
   name: "",
   email: "",
@@ -345,14 +358,19 @@ const handleSubmit = async (e) => {
           {project.status}
         </div>
 
-        <a
-          className="project-link"
-          href={project.github}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {project.linkLabel || "View GitHub"} <ArrowUpRight size={16} />
-        </a>
+        <div className="project-actions">
+          <button className="project-open" onClick={() => setSelectedProject(project)}>
+            Open Project <ArrowUpRight size={16} />
+          </button>
+          <a
+            className="project-link"
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {project.linkLabel || "View GitHub"} <ArrowUpRight size={16} />
+          </a>
+        </div>
       </div>
     </article>
   ))}
@@ -571,6 +589,32 @@ const handleSubmit = async (e) => {
   </div>
 </section>
 
+        {selectedProject && (
+          <div className="project-modal-overlay" onClick={() => setSelectedProject(null)}>
+            <div className="project-modal" onClick={(e) => e.stopPropagation()}>
+              <button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close">
+                <X />
+              </button>
+              <img src={selectedProject.image} alt={selectedProject.title} className="modal-image" />
+              <p className="project-category">{selectedProject.category}</p>
+              <h3>{selectedProject.title}</h3>
+              <div className="project-tags">
+                {selectedProject.tags.map((tag) => (<span key={tag}>{tag}</span>))}
+              </div>
+              <h4>The Problem</h4>
+              <p>{selectedProject.details.problem}</p>
+              <h4>My Approach</h4>
+              <p>{selectedProject.details.approach}</p>
+              <h4>Results</h4>
+              <p>{selectedProject.details.results}</p>
+              <h4>What I Learned</h4>
+              <p>{selectedProject.details.learnings}</p>
+              <a className="primary-button modal-link" href={selectedProject.github} target="_blank" rel="noreferrer">
+                {selectedProject.linkLabel || "View GitHub"} <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+        )}
       </main>
 
       <footer className="footer">
