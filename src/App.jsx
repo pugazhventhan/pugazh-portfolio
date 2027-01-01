@@ -24,11 +24,11 @@ const torodoTasks = [
     image: "/projects/loom-fault.png",
     slides: ["/projects/task2-slide1.png", "/projects/task2-slide2.png", "/projects/task2-slide3.png", "/projects/task2-slide4.png"],
     description:
-      "Classified loom faults (normal, bearing wear, belt slip, misalignment) from vibration recordings using RMS, peak and peak/RMS features with a Random Forest model, reaching 75.6% test accuracy. Approved with Grade A.",
+      "Classified loom faults (normal, bearing wear, belt slip, misalignment) from vibration recordings using RMS, peak and peak/RMS features with a Random Forest model, reaching 75.6% test accuracy.",
     tags: ["Python", "Machine Learning", "Random Forest"],
     github: "https://colab.research.google.com/drive/1cjnPcNZLTi2FvzNxiwzkYk7DsSkpjrBC",
     linkLabel: "View Notebook",
-    status: "Completed · Grade A",
+    status: "Completed",
     details: {
       problem: "Textile looms develop faults like bearing wear, belt slip and misalignment. Finding them early from vibration data can prevent bigger breakdowns.",
       approach: "Cleaned inconsistent labels, dropped bad recordings, extracted RMS, peak and peak/RMS features from each WAV recording, and trained a Random Forest classifier with an 80/20 train-test split.",
@@ -44,11 +44,11 @@ const torodoTasks = [
     image: "/projects/label-audit.png",
     slides: ["/projects/task3-slide1.png", "/projects/task3-slide2.png", "/projects/task3-slide3.png", "/projects/task3-slide4.png"],
     description:
-      "Audited 1,050 inspector labels across 450 fabric patch pictures, measured 68.6% agreement, and traced a collapse in two batches to labels typed from paper slipping by one row. Approved with Grade A.",
+      "Audited 1,050 inspector labels across 450 fabric patch pictures, measured 68.6% agreement, and traced a collapse in two batches to labels typed from paper slipping by one row.",
     tags: ["Python", "Pandas", "Data Analysis"],
     github: "https://colab.research.google.com/drive/1Exy3A4WucYYuWNHg2CgGSW6ER-LILMjg",
     linkLabel: "View Notebook",
-    status: "Completed · Grade A",
+    status: "Completed",
     details: {
       problem: "A model is only as good as its labels. Three inspectors labelled fabric patch pictures, but their labels often disagreed - the training data could not be trusted yet.",
       approach: "Built a pivot table of 1,050 labels, measured agreement overall and batch by batch, and compared each inspector with the majority label.",
@@ -64,11 +64,11 @@ const torodoTasks = [
     image: "/projects/model-drift.png",
     slides: ["/projects/task4-slide1.png", "/projects/task4-slide2.png", "/projects/task4-slide3.png", "/projects/task4-slide4.png"],
     description:
-      "Diagnosed why a bearing-fault model's accuracy collapsed in one hall: a firmware update doubled the vibration readings while the gateway kept the old conversion. Built a drift alarm to catch it early. Approved with Grade A.",
+      "Diagnosed why a bearing-fault model's accuracy collapsed in one hall: a firmware update doubled the vibration readings while the gateway kept the old conversion. Built a drift alarm to catch it early.",
     tags: ["Python", "Data Analysis", "Model Drift"],
     github: "https://colab.research.google.com/drive/1ipb0tVYP88tudEHfe5hXqPvpEv8Rsopa?usp=sharing",
     linkLabel: "View Notebook",
-    status: "Completed · Grade A",
+    status: "Completed",
     details: {
       problem: "A bearing-fault model that worked well for weeks suddenly started missing faults - mostly in one hall. Was the model broken, or had the data changed?",
       approach: "Joined production logs with verified labels, tracked weekly accuracy per hall, and compared each sensor feature against the training reference period.",
@@ -84,11 +84,11 @@ const torodoTasks = [
     image: "/projects/part-lifetime.png",
     slides: ["/projects/task5-slide1.png", "/projects/task5-slide2.png", "/projects/task5-slide3.png", "/projects/task5-slide4.png"],
     description:
-      "Compared two loom-part suppliers with Kaplan-Meier survival analysis on 701 parts: the 18% cheaper supplier's parts lasted a median 118 days vs 181 days, so the costlier supplier is cheaper overall. Submitted, pending review.",
+      "Compared two loom-part suppliers with Kaplan-Meier survival analysis on 701 parts: the 18% cheaper supplier's parts lasted a median 118 days vs 181 days, so the costlier supplier is cheaper overall.",
     tags: ["Python", "Survival Analysis", "Kaplan-Meier"],
     github: "https://colab.research.google.com/drive/1WEHY_2BT3h8fjK2fI6eZj3TcnhwwPf3Y?usp=sharing",
     linkLabel: "View Notebook",
-    status: "Submitted · Pending Review",
+    status: "Submitted",
     details: {
       problem: "A workshop buys Picker and Shuttle box parts from two suppliers - one 18% cheaper. Which supplier really costs less, and when should parts be replaced before they fail?",
       approach: "Cleaned 701 part records, kept the 128 still-running parts as censored data instead of dropping them, and fitted Kaplan-Meier survival curves per part and supplier. Then compared planned vs failure replacement costs per day.",
@@ -316,9 +316,9 @@ const handleSubmit = async (e) => {
 
             <div className="hero-stats">
               <div><strong>3</strong><span>Internships</span></div>
-              <div><strong>4</strong><span>ML Projects</span></div>
+              <div><strong>4</strong><span>ML Tasks</span></div>
               <div><strong>1</strong><span>Certificate</span></div>
-              <div><strong>A</strong><span>Torodo Grade</span></div>
+              <div><strong>2028</strong><span>Graduating Batch</span></div>
             </div>
             <div className="social-links">
               <a
@@ -439,7 +439,7 @@ const handleSubmit = async (e) => {
           <div className="section-heading">
             <p className="eyebrow">WHAT I HAVE BEEN BUILDING</p>
             <h2>My <span>Projects</span></h2>
-            <p>Hands-on machine learning projects from my Torodo internship.</p>
+            <p>Hands-on work from my internships and learning.</p>
           </div>
 
           <article className="project-card internship-card">
@@ -449,18 +449,17 @@ const handleSubmit = async (e) => {
             </div>
             <div className="project-body">
               <p className="project-category">AI & Machine Learning Internship · Torodo</p>
-              <h3>Torodo ML Internship Projects</h3>
+              <h3>Torodo ML Internship Tasks</h3>
               <p className="project-description">
-                Four hands-on ML tasks on real factory problems - fault classification,
-                label quality, model drift and part lifetime analysis. Tasks 2-4
-                approved with Grade A, Task 5 submitted and pending review.
+                A few hands-on ML tasks from my internship - fault classification,
+                label quality, model drift and part lifetime analysis.
               </p>
               <div className="project-tags">
                 <span>Python</span><span>Machine Learning</span><span>Data Analysis</span><span>Survival Analysis</span>
               </div>
               <div className="project-status">
                 <span></span>
-                4 Tasks · 3 Approved Grade A · 1 Pending Review
+                4 Tasks · Internship Work
               </div>
               <div className="project-actions">
                 <button className="project-open" onClick={() => setShowTasks(true)}>
@@ -485,7 +484,7 @@ const handleSubmit = async (e) => {
               <p>
                 Successfully completed a one-month Data Analytics Internship at Top Tech Developers, Chennai, from 03 December 2025 to 03 January 2026. Gained exposure to Data Analytics concepts and technologies, strengthened my understanding of the field, and developed a willingness to learn and adapt to new technologies.
               </p>
-              <span>Torodo Tasks 2-4 approved with Grade A · Task 5 submitted · Open to internships & hackathons</span>
+              <span>Open to internships & hackathons</span>
               <div className="certificate-actions">
                 <button className="project-open" onClick={() => setShowCertificate(true)}>
                   View Certificate <ArrowUpRight size={16} />
@@ -533,7 +532,7 @@ const handleSubmit = async (e) => {
     <Briefcase size={30} />
     <span className="timeline-label">INTERNSHIP · REMOTE</span>
     <h3>AI & Machine Learning Intern — Torodo</h3>
-    <p>Building hands-on AI/ML projects: loom fault classification, label quality audit, model drift diagnosis and part lifetime survival analysis. Tasks 2-4 approved with Grade A; Task 5 submitted.</p>
+    <p>Working on hands-on AI/ML tasks including classification, data quality, model monitoring and survival analysis.</p>
     <div className="project-tags"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span></div>
     <span>Dec 2026 – Feb 2027</span>
   </div>
