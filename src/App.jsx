@@ -1,12 +1,12 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import {
   Menu, X, Mail, ArrowUpRight,
   Code2, BrainCircuit, Database, Download,
   Globe, Sparkles, GraduationCap,
   Briefcase, Award, FolderCode,
-  UserRound, MapPin
+  UserRound, MapPin, ChevronLeft, ChevronRight
 } from "lucide-react";
 
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -15,12 +15,14 @@ import "./App.css";
 
 
 
-const projects = [
+const torodoTasks = [
   {
-    number: "01",
+    number: "02",
+    taskLabel: "Task 2",
     title: "Loom Fault Classifier from Vibration Data",
     category: "Machine Learning / Torodo Internship",
     image: "/projects/loom-fault.png",
+    slides: ["/projects/task2-slide1.png", "/projects/task2-slide2.png", "/projects/task2-slide3.png", "/projects/task2-slide4.png"],
     description:
       "Classified loom faults (normal, bearing wear, belt slip, misalignment) from vibration recordings using RMS, peak and peak/RMS features with a Random Forest model, reaching 75.6% test accuracy. Approved with Grade A.",
     tags: ["Python", "Machine Learning", "Random Forest"],
@@ -35,21 +37,63 @@ const projects = [
     }
   },
   {
-    number: "02",
+    number: "03",
+    taskLabel: "Task 3",
     title: "Label Quality Audit and Clean-Up",
     category: "Data Quality / Torodo Internship",
     image: "/projects/label-audit.png",
+    slides: ["/projects/task3-slide1.png", "/projects/task3-slide2.png", "/projects/task3-slide3.png", "/projects/task3-slide4.png"],
     description:
-      "Audited 1,050 inspector labels across 450 fabric patch pictures, measured 68.6% agreement, and traced a collapse in two batches to labels typed from paper slipping by one row.",
+      "Audited 1,050 inspector labels across 450 fabric patch pictures, measured 68.6% agreement, and traced a collapse in two batches to labels typed from paper slipping by one row. Approved with Grade A.",
     tags: ["Python", "Pandas", "Data Analysis"],
     github: "https://colab.research.google.com/drive/1Exy3A4WucYYuWNHg2CgGSW6ER-LILMjg",
     linkLabel: "View Notebook",
-    status: "Completed",
+    status: "Completed · Grade A",
     details: {
       problem: "A model is only as good as its labels. Three inspectors labelled fabric patch pictures, but their labels often disagreed - the training data could not be trusted yet.",
       approach: "Built a pivot table of 1,050 labels, measured agreement overall and batch by batch, and compared each inspector with the majority label.",
       results: "68.6% overall agreement, but batches 7 and 8 collapsed to 24% and 12%. Those labels were typed from a paper sheet and had slipped by one row; shifting them back restored about 90% agreement.",
       learnings: "When data looks wrong, look for the pattern - batch, method, timing. The problem was the data-entry process, not the inspectors."
+    }
+  },
+  {
+    number: "04",
+    taskLabel: "Task 4",
+    title: "Model Drift Diagnosis and Monitoring",
+    category: "Model Monitoring / Torodo Internship",
+    image: "/projects/model-drift.png",
+    slides: ["/projects/task4-slide1.png", "/projects/task4-slide2.png", "/projects/task4-slide3.png", "/projects/task4-slide4.png"],
+    description:
+      "Diagnosed why a bearing-fault model's accuracy collapsed in one hall: a firmware update doubled the vibration readings while the gateway kept the old conversion. Built a drift alarm to catch it early. Approved with Grade A.",
+    tags: ["Python", "Data Analysis", "Model Drift"],
+    github: "https://colab.research.google.com/drive/1ipb0tVYP88tudEHfe5hXqPvpEv8Rsopa?usp=sharing",
+    linkLabel: "View Notebook",
+    status: "Completed · Grade A",
+    details: {
+      problem: "A bearing-fault model that worked well for weeks suddenly started missing faults - mostly in one hall. Was the model broken, or had the data changed?",
+      approach: "Joined production logs with verified labels, tracked weekly accuracy per hall, and compared each sensor feature against the training reference period.",
+      results: "Hall B accuracy fell from 98-100% to 53.8% in week 5 because RMS vibration exactly doubled: the firmware 2.3 update changed counts-per-g from 4096 to 8192 while the gateway still divided by 4096. A drift check (watch above 15% deviation, alarm above 40%) flagged it from week 5.",
+      learnings: "Model drift often means the data changed, not the model. Monitoring feature distributions catches silent breakages before accuracy crashes."
+    }
+  },
+  {
+    number: "05",
+    taskLabel: "Task 5",
+    title: "Part Lifetime (Survival) Analysis",
+    category: "Survival Analysis / Torodo Internship",
+    image: "/projects/part-lifetime.png",
+    slides: ["/projects/task5-slide1.png", "/projects/task5-slide2.png", "/projects/task5-slide3.png", "/projects/task5-slide4.png"],
+    description:
+      "Compared two loom-part suppliers with Kaplan-Meier survival analysis on 701 parts: the 18% cheaper supplier's parts lasted a median 118 days vs 181 days, so the costlier supplier is cheaper overall. Submitted, pending review.",
+    tags: ["Python", "Survival Analysis", "Kaplan-Meier"],
+    github: "https://colab.research.google.com/drive/1WEHY_2BT3h8fjK2fI6eZj3TcnhwwPf3Y?usp=sharing",
+    linkLabel: "View Notebook",
+    status: "Submitted · Pending Review",
+    details: {
+      problem: "A workshop buys Picker and Shuttle box parts from two suppliers - one 18% cheaper. Which supplier really costs less, and when should parts be replaced before they fail?",
+      approach: "Cleaned 701 part records, kept the 128 still-running parts as censored data instead of dropping them, and fitted Kaplan-Meier survival curves per part and supplier. Then compared planned vs failure replacement costs per day.",
+      results: "Median life: Suvarna 181 days vs Rudrani 118 days. Day-10 vibration was the strongest early warning. Best planned replacement: Suvarna Picker at 90 days, Shuttle box at 140 days - every planned rule beat run-till-failure.",
+      learnings: "Ignoring parts that have not failed yet (censoring) makes lifetimes look shorter than they are. The cheapest part to buy is not always the cheapest to own."
     }
   }
 ];
@@ -67,9 +111,45 @@ const skills = [
   { name: "Problem Solving", level: "Developing", percent: 70, icon: FolderCode, desc: "Breaking big problems into small, clear steps", color: "#22d3ee" }
 ];
 
+function SlideGallery({ slides, title }) {
+  const trackRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const goTo = (i) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const next = Math.max(0, Math.min(slides.length - 1, i));
+    el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+    setIndex(next);
+  };
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (el && el.clientWidth) setIndex(Math.round(el.scrollLeft / el.clientWidth));
+  };
+  return (
+    <div className="slide-gallery">
+      <div className="slide-track" ref={trackRef} onScroll={onScroll}>
+        {slides.map((src, i) => (
+          <div className="slide-frame" key={src}>
+            <img src={src} alt={`${title} - slide ${i + 1} of ${slides.length}`} loading={i === 0 ? "eager" : "lazy"} />
+          </div>
+        ))}
+      </div>
+      <button className="slide-nav slide-prev" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous slide"><ChevronLeft /></button>
+      <button className="slide-nav slide-next" onClick={() => goTo(index + 1)} disabled={index === slides.length - 1} aria-label="Next slide"><ChevronRight /></button>
+      <span className="slide-count">{index + 1} / {slides.length}</span>
+      <div className="slide-dots">
+        {slides.map((src, i) => (
+          <button key={src} className={i === index ? "slide-dot active" : "slide-dot"} onClick={() => goTo(i)} aria-label={`Go to slide ${i + 1}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showTasks, setShowTasks] = useState(false);
   const [showCertificate, setShowCertificate] = useState(false);
   const roles = ["Python Developer", "Machine Learning Learner", "Data Science Student", "AI Enthusiast"];
   const [typed, setTyped] = useState("");
@@ -236,7 +316,7 @@ const handleSubmit = async (e) => {
 
             <div className="hero-stats">
               <div><strong>3</strong><span>Internships</span></div>
-              <div><strong>2</strong><span>ML Projects</span></div>
+              <div><strong>4</strong><span>ML Projects</span></div>
               <div><strong>1</strong><span>Certificate</span></div>
               <div><strong>A</strong><span>Torodo Grade</span></div>
             </div>
@@ -359,62 +439,36 @@ const handleSubmit = async (e) => {
           <div className="section-heading">
             <p className="eyebrow">WHAT I HAVE BEEN BUILDING</p>
             <h2>My <span>Projects</span></h2>
-            <p>Academic projects and ideas I am working towards.</p>
+            <p>Hands-on machine learning projects from my Torodo internship.</p>
           </div>
 
-          
-<div className="projects-grid">
-  {projects.map((project) => (
-    <article className="project-card" key={project.number}>
-      <div className="project-image">
-        <img
-          src={project.image}
-          alt={project.title}
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-        />
-        <span>{project.number}</span>
-      </div>
-
-      <div className="project-body">
-        <p className="project-category">{project.category}</p>
-
-        <h3>{project.title}</h3>
-
-        <p className="project-description">
-          {project.description}
-        </p>
-
-        <div className="project-tags">
-          {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-
-        <div className="project-status">
-          <span></span>
-          {project.status}
-        </div>
-
-        <div className="project-actions">
-          <button className="project-open" onClick={() => setSelectedProject(project)}>
-            Open Project <ArrowUpRight size={16} />
-          </button>
-          <a
-            className="project-link"
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {project.linkLabel || "View GitHub"} <ArrowUpRight size={16} />
-          </a>
-        </div>
-      </div>
-    </article>
-  ))}
-</div>
-
+          <article className="project-card internship-card">
+            <div className="project-image internship-image">
+              <img src="/projects/part-lifetime.png" alt="Torodo AI & Machine Learning Internship" />
+              <span>4 Tasks</span>
+            </div>
+            <div className="project-body">
+              <p className="project-category">AI & Machine Learning Internship · Torodo</p>
+              <h3>Torodo ML Internship Projects</h3>
+              <p className="project-description">
+                Four hands-on ML tasks on real factory problems - fault classification,
+                label quality, model drift and part lifetime analysis. Tasks 2-4
+                approved with Grade A, Task 5 submitted and pending review.
+              </p>
+              <div className="project-tags">
+                <span>Python</span><span>Machine Learning</span><span>Data Analysis</span><span>Survival Analysis</span>
+              </div>
+              <div className="project-status">
+                <span></span>
+                4 Tasks · 3 Approved Grade A · 1 Pending Review
+              </div>
+              <div className="project-actions">
+                <button className="project-open" onClick={() => setShowTasks(true)}>
+                  Open Internship Tasks <ArrowUpRight size={16} />
+                </button>
+              </div>
+            </div>
+          </article>
         </section>
 
         <section className="achievements section" id="achievements">
@@ -431,7 +485,7 @@ const handleSubmit = async (e) => {
               <p>
                 Successfully completed a one-month Data Analytics Internship at Top Tech Developers, Chennai, from 03 December 2025 to 03 January 2026. Gained exposure to Data Analytics concepts and technologies, strengthened my understanding of the field, and developed a willingness to learn and adapt to new technologies.
               </p>
-              <span>Torodo Task 2 approved with Grade A · Open to internships & hackathons</span>
+              <span>Torodo Tasks 2-4 approved with Grade A · Task 5 submitted · Open to internships & hackathons</span>
               <div className="certificate-actions">
                 <button className="project-open" onClick={() => setShowCertificate(true)}>
                   View Certificate <ArrowUpRight size={16} />
@@ -479,7 +533,7 @@ const handleSubmit = async (e) => {
     <Briefcase size={30} />
     <span className="timeline-label">INTERNSHIP · REMOTE</span>
     <h3>AI & Machine Learning Intern — Torodo</h3>
-    <p>Building hands-on AI/ML projects, including a loom fault classifier from vibration data (approved with Grade A) and a label quality audit that traced systematic labelling errors to a data-entry row slip.</p>
+    <p>Building hands-on AI/ML projects: loom fault classification, label quality audit, model drift diagnosis and part lifetime survival analysis. Tasks 2-4 approved with Grade A; Task 5 submitted.</p>
     <div className="project-tags"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span></div>
     <span>Dec 2026 – Feb 2027</span>
   </div>
@@ -633,29 +687,79 @@ const handleSubmit = async (e) => {
   </div>
 </section>
 
+        {showTasks && !selectedProject && (
+          <div className="project-modal-overlay" onClick={() => setShowTasks(false)}>
+            <div className="project-modal task-list-modal" onClick={(e) => e.stopPropagation()}>
+              <button className="modal-close" onClick={() => setShowTasks(false)} aria-label="Close">
+                <X />
+              </button>
+              <p className="project-category">AI & Machine Learning Internship · Torodo</p>
+              <h3>Internship Tasks</h3>
+              <p>Four tasks in order - open any task to see the problem, approach, results and notebook.</p>
+              <div className="task-list">
+                {torodoTasks.map((task) => (
+                  <button className="task-row" key={task.number} onClick={() => setSelectedProject(task)}>
+                    {task.image
+                      ? <img src={task.image} alt={task.title} className="task-thumb" />
+                      : <span className="task-thumb task-thumb-empty">{task.number}</span>}
+                    <span className="task-row-text">
+                      <span className="task-row-label">{task.taskLabel} · {task.status}</span>
+                      <strong>{task.title}</strong>
+                    </span>
+                    <ArrowUpRight size={18} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
         {selectedProject && (
           <div className="project-modal-overlay" onClick={() => setSelectedProject(null)}>
             <div className="project-modal" onClick={(e) => e.stopPropagation()}>
               <button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close">
                 <X />
               </button>
-              <img src={selectedProject.image} alt={selectedProject.title} className="modal-image" />
-              <p className="project-category">{selectedProject.category}</p>
+              {selectedProject.slides ? (
+                <>
+                  <h4 className="slides-heading">Project Slides</h4>
+                  <SlideGallery key={selectedProject.number} slides={selectedProject.slides} title={selectedProject.title} />
+                </>
+              ) : selectedProject.image && (
+                <img src={selectedProject.image} alt={selectedProject.title} className="modal-image" />
+              )}
+              <p className="project-category">{selectedProject.taskLabel} · {selectedProject.category}</p>
               <h3>{selectedProject.title}</h3>
               <div className="project-tags">
                 {selectedProject.tags.map((tag) => (<span key={tag}>{tag}</span>))}
               </div>
-              <h4>The Problem</h4>
-              <p>{selectedProject.details.problem}</p>
-              <h4>My Approach</h4>
-              <p>{selectedProject.details.approach}</p>
-              <h4>Results</h4>
-              <p>{selectedProject.details.results}</p>
-              <h4>What I Learned</h4>
-              <p>{selectedProject.details.learnings}</p>
-              <a className="primary-button modal-link" href={selectedProject.github} target="_blank" rel="noreferrer">
-                {selectedProject.linkLabel || "View GitHub"} <ArrowUpRight size={18} />
-              </a>
+              <div className="project-status">
+                <span></span>
+                {selectedProject.status}
+              </div>
+              {selectedProject.details ? (
+                <>
+                  <h4>The Problem</h4>
+                  <p>{selectedProject.details.problem}</p>
+                  <h4>My Approach</h4>
+                  <p>{selectedProject.details.approach}</p>
+                  <h4>Results</h4>
+                  <p>{selectedProject.details.results}</p>
+                  <h4>What I Learned</h4>
+                  <p>{selectedProject.details.learnings}</p>
+                </>
+              ) : (
+                <p>{selectedProject.description}</p>
+              )}
+              <div className="project-actions modal-actions">
+                <button className="project-open" onClick={() => setSelectedProject(null)}>
+                  Back to Tasks
+                </button>
+                {selectedProject.github && (
+                  <a className="primary-button modal-link" href={selectedProject.github} target="_blank" rel="noreferrer">
+                    {selectedProject.linkLabel || "View Notebook"} <ArrowUpRight size={18} />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         )}
